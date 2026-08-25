@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>English Exam Pack · Mr.Zaafouri Abdelmalek</title>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        html,body{width:100%;height:100%;overflow:hidden;background:#0a0e27;font-family:'Baloo 2',sans-serif;color:#fff}
+        #app{width:100%;height:100%;display:flex;flex-direction:column;background:#0a0e27}
+        #header{background:#1a1f4e;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.15);flex-shrink:0}
+        #header-text h1{font-size:16px;font-weight:800}
+        #header-text p{font-size:11px;color:#93c5fd}
+        #chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px}
+        .chip{background:rgba(255,255,255,.1);padding:6px 14px;border-radius:30px;font-weight:700;font-size:11px;color:#93c5fd;border:1px solid rgba(255,255,255,.2);cursor:pointer;white-space:nowrap;font-family:inherit}
+        .chip.active{background:#3b82f6;color:#fff}
+        #content{flex:1;overflow-y:auto;padding:16px}
+        .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+        .card{background:#1a1f4e;border-radius:16px;padding:16px 12px;border:1px solid rgba(255,255,255,.15);cursor:pointer;text-align:center;font-family:inherit}
+        .card:active{background:#2a2f6e}
+        .card-icon{font-size:36px}
+        .card-title{font-weight:800;font-size:12px;margin-top:6px}
+        .card-sub{font-weight:600;font-size:10px;color:#93c5fd}
+        .btn{display:flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:50px;padding:12px 10px;font-weight:800;font-size:11px;cursor:pointer;font-family:inherit;width:100%}
+        .btn-gold{background:#fbbf24;color:#0a0e27}
+        .btn-green{background:#10b981;color:#fff}
+        .btn-purple{background:#8b5cf6;color:#fff}
+        .btn-orange{background:#f97316;color:#fff}
+        .exam-box{background:#1a1f4e;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid rgba(255,255,255,.15)}
+        .exam-box h4{font-size:13px;margin-bottom:8px}
+        .exam-box p{font-size:12px;color:#93c5fd;line-height:1.7}
+        .passage{background:rgba(255,255,255,.05);border-radius:10px;padding:12px;margin-bottom:10px;line-height:1.8;color:#c4d4f0}
+        .exam-box table{width:100%;border-collapse:collapse}
+        .exam-box th{color:#fff;border-bottom:2px solid rgba(255,255,255,.3);padding:6px;text-align:left;font-size:11px}
+        .exam-box td{color:#93c5fd;border-bottom:1px solid rgba(255,255,255,.15);padding:6px;font-size:11px}
+        textarea{width:100%;background:#0a0e27;border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px;color:#fff;font-family:inherit;font-size:12px;min-height:80px}
+        #bottom-nav{background:#1a1f4e;border-top:1px solid rgba(255,255,255,.15);padding:8px 12px;display:flex;justify-content:space-around}
+        .nav-item{display:flex;flex-direction:column;align-items:center;font-size:22px;color:#64748b;background:none;border:none;cursor:pointer;font-family:inherit}
+        .nav-item span{font-size:9px;font-weight:700;color:#94a3b8}
+        .nav-item.active{color:#fbbf24}
+        #pdf-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:#FFF8E7;color:#1E293B;z-index:9999;overflow-y:auto;padding:30px;font-family:Arial,sans-serif;line-height:1.8;display:none}
+        #pdf-overlay.visible{display:block}
+        #pdf-close{position:fixed;top:20px;right:20px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;z-index:10000;display:none}
+        #pdf-close.visible{display:block}
+        #print-btn{position:fixed;top:20px;right:70px;background:#10B981;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;z-index:10000;display:none}
+        #print-btn.visible{display:block}
+        #save-btn{position:fixed;top:20px;right:120px;background:#8B5CF6;color:#fff;border:none;border-radius:50%;width:40px;height:40px;font-size:20px;cursor:pointer;z-index:10000;display:none}
+        #save-btn.visible{display:block}
+    </style>
+</head>
+<body>
+<div id="app">
+    <div id="header">
+        <div id="header-text">
+            <h1>Mr.Zaafouri Abdelmalek 🚀</h1>
+            <p>English Exam Pack · 30 Lessons</p>
+        </div>
+        <div id="chips">
+            <button class="chip active" onclick="filterModule('all', this)">All</button>
+            <button class="chip" onclick="filterModule(1, this)">M1</button>
+            <button class="chip" onclick="filterModule(2, this)">M2</button>
+            <button class="chip" onclick="filterModule(3, this)">M3</button>
+            <button class="chip" onclick="filterModule(4, this)">M4</button>
+            <button class="chip" onclick="filterModule(5, this)">M5</button>
+            <button class="chip" onclick="filterModule(6, this)">M6</button>
+        </div>
+    </div>
+    <div id="content"></div>
+    <div id="bottom-nav">
+        <button class="nav-item active" onclick="goHome()">🏠<span>Home</span></button>
+        <button class="nav-item" onclick="downloadAllPDF()">📄<span>PDF</span></button>
+        <button class="nav-item" onclick="shareAll()">📤<span>Share</span></button>
+    </div>
+</div>
+<div id="pdf-overlay"></div>
+<button id="pdf-close" onclick="closePDF()">✕</button>
+<button id="print-btn" onclick="printPDF()">🖨️</button>
+<button id="save-btn" onclick="saveExamPDF()">💾</button>
+
+<script>
+const examData = {
+    '1-1': { title: 'Module 1 · Lesson 1: Introducing Myself', icon: '🧑‍🚀', grammar: 'Verb to be', writingType: 'Letter', passage: 'Hello! My name is Adam and I am ten years old. I am from Tunisia. I live in Sfax. I have got one brother and one sister. I like English and Science. I don\'t like Maths. My favourite colour is blue. My favourite food is pizza. I like playing football and reading books.', mainIdea: ['Adam\'s school', 'Adam\'s personal information', 'Adam\'s city'], tableRows: ['Name', 'Age', 'Country', 'City', 'Favourite food'], falseStatements: ['Adam is nine years old.', 'Adam has two brothers.', 'Adam likes Maths.'], references: ['What does "I" refer to?', 'What does "it" refer to in "it is difficult"?'], opinion: 'Do you think Adam is happy? Why?', language: { gapFillWords: ['am', 'is', 'are', 'have', 'like'], gapFill: 'I ____ Adam. I ____ ten years old. I ____ got one brother. I ____ English.', tense: 'Adam ____ (be) ten years old. He ____ (like) English.', reorder: ['Hello, my name is Adam', 'I am ten years old', 'I like English and Science', 'I don\'t like Maths'] }, writingPrompt: 'Write a letter introducing yourself. Include: name, age, country, likes and dislikes. 50-70 words.' },
+    '1-2': { title: 'Module 1 · Lesson 2: My Family', icon: '👨‍👩‍👧', grammar: 'Possessive adjectives', writingType: 'Facebook Post', passage: 'Hello! My name is Lina. I live with my family in Tunis. My father is a doctor. My mother is a teacher. My older brother Karim is fourteen. My younger brother Youssef is eight. My little sister Salma is four. I love my family.', mainIdea: ['Lina\'s school', 'Lina\'s family', 'Lina\'s hobbies'], tableRows: ['Father\'s job', 'Mother\'s job', 'Karim\'s age', 'Youssef\'s age'], falseStatements: ['Lina has two sisters.', 'Her father is a teacher.'], references: ['What does "he" refer to?', 'What does "she" refer to?'], opinion: 'Do you think Lina has a happy family?', language: { gapFillWords: ['my', 'his', 'her', 'our'], gapFill: '____ father is a doctor. ____ mother is a teacher. ____ family is happy.', tense: 'Lina ____ (be) eleven. She ____ (live) in Tunis.', reorder: ['My name is Lina', 'My father is a doctor', 'My mother is a teacher', 'I love my family'] }, writingPrompt: 'Write a Facebook post about your family. 50-70 words.' },
+    '1-3': { title: 'Module 1 · Lesson 3: My Hobbies', icon: '🎨', grammar: 'Present simple', writingType: 'Article', passage: 'Hello! My name is Youssef. I have many hobbies. I play football three times a week. I like swimming in summer. I like drawing and reading. I don\'t like video games.', mainIdea: ['Youssef\'s school', 'Youssef\'s hobbies', 'Youssef\'s food'], tableRows: ['Football', 'Swimming', 'Drawing', 'Video games'], falseStatements: ['Youssef plays football every day.', 'He likes video games.'], references: ['What does "it" refer to?', 'What does "they" refer to?'], opinion: 'Do you think Youssef uses his time well?', language: { gapFillWords: ['always', 'usually', 'sometimes', 'never'], gapFill: 'Youssef ____ plays football. He ____ swims in summer. He ____ draws. He ____ plays video games.', tense: 'Youssef ____ (play) football. He ____ (not like) video games.', reorder: ['Youssef has many hobbies', 'He plays football', 'He likes drawing', 'He doesn\'t like video games'] }, writingPrompt: 'Write an article about your hobbies. 60-80 words.' },
+    '1-4': { title: 'Module 1 · Lesson 4: My Favourite Things', icon: '⭐', grammar: 'Question words', writingType: 'Letter', passage: 'Hello! My name is Sara. My favourite colour is purple. My favourite food is pasta. My favourite animal is the dolphin. My favourite season is spring.', mainIdea: ['Sara\'s school', 'Sara\'s favourite things', 'Sara\'s holiday'], tableRows: ['Colour', 'Food', 'Animal', 'Season'], falseStatements: ['Sara\'s favourite colour is blue.', 'Her favourite animal is a cat.'], references: ['What does "it" refer to?', 'What does "They" refer to?'], opinion: 'What is your favourite thing? Why?', language: { gapFillWords: ['What', 'Who', 'Where', 'Why'], gapFill: '____ is her favourite colour? ____ does she like dolphins?', tense: 'Sara ____ (love) purple. She ____ (like) pasta.', reorder: ['Sara has favourite things', 'Her favourite colour is purple', 'She loves pasta', 'She likes dolphins'] }, writingPrompt: 'Write a letter about your favourite things. 60-80 words.' }
+};
+
+const modules = [
+    {id:1,title:'Module 1',subtitle:'All About Me',icon:'🧑‍🚀',lessons:['Introducing Myself','My Family','My Hobbies','My Favourite Things']},
+    {id:2,title:'Module 2',subtitle:'My Day',icon:'⏰',lessons:['My Morning Routine','What Time Is It?','My School Day','Weekend Plans']},
+    {id:3,title:'Module 3',subtitle:'In the Playground',icon:'🎠',lessons:['In the Playground',"Let's Play Together",'Which Ride?',"It's Your Turn",'Safety First']},
+    {id:4,title:'Module 4',subtitle:'Birthday Party',icon:'🎂',lessons:['Inviting Friends','Decorating the House','Preparing the Cake',"Let's Have a Party",'Cleaning Up']},
+    {id:5,title:'Module 5',subtitle:'Food and Drinks',icon:'🍔',lessons:['Food and Drinks','Preparing Meals','Eating Together','At the Restaurant','Going on a Picnic','Food Across the World']},
+    {id:6,title:'Module 6',subtitle:'Means of Transport',icon:'🚗',lessons:['Means of Transport','At the Train Station','At the Airport','Travel Behaviour','Road Safety','Car Free Day']}
+];
+
+let currentKey = null;
+
+function renderHome(filterId) {
+    const content = document.getElementById('content');
+    content.innerHTML = '<div style="font-size:15px;font-weight:800;margin:14px 0 10px;">📚 Exam Packs</div>';
+    const grid = document.createElement('div');
+    grid.className = 'grid';
+    modules.forEach(mod => {
+        if (filterId !== 'all' && mod.id !== filterId) return;
+        mod.lessons.forEach((lesson, idx) => {
+            const key = `${mod.id}-${idx + 1}`;
+            const exam = examData[key];
+            const card = document.createElement('button');
+            card.className = 'card';
+            card.innerHTML = `<div class="card-icon">${mod.icon}</div><div class="card-title">${mod.title} · L${idx + 1}</div><div class="card-sub">${lesson}</div>`;
+            if (exam) {
+                card.onclick = () => openExam(mod.id, idx);
+            } else {
+                card.style.opacity = '0.5';
+            }
+            grid.appendChild(card);
+        });
+    });
+    content.appendChild(grid);
+}
+
+function filterModule(id, chip) {
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    chip.classList.add('active');
+    renderHome(id);
+}
+
+function openExam(modId, idx) {
+    currentKey = `${modId}-${idx + 1}`;
+    const exam = examData[currentKey];
+    if (!exam) { showToast('Lesson coming soon'); return; }
+    const content = document.getElementById('content');
+    content.innerHTML = '';
+    const header = document.createElement('div');
+    header.style.cssText = 'text-align:center;padding:14px;';
+    header.innerHTML = `<div style="font-size:55px;">${exam.icon}</div><h2>${exam.title}</h2><p style="color:#93c5fd;font-size:11px;">${exam.grammar} · ${exam.writingType}</p><p style="color:#fbbf24;font-size:10px;">Prepared by Mr.Zaafouri Abdelmalek</p>`;
+    content.appendChild(header);
+
+    const readBox = document.createElement('div');
+    readBox.className = 'exam-box';
+    readBox.innerHTML = `<div class="passage">${exam.passage}</div><h4>A. What is the text about?</h4><p>a. ${exam.mainIdea[0]}</p><p>b. ${exam.mainIdea[1]}</p><p>c. ${exam.mainIdea[2]}</p><h4>B. Complete the table</h4><table><tr><th>Item</th><th>Details</th></tr>${exam.tableRows.map(r => `<tr><td>${r}</td><td style="color:#3b82f6;">______________</td></tr>`).join('')}</table><h4>C. Correct the false statements</h4>${exam.falseStatements.map((fs, i) => `<p>${i + 1}. False: ${fs}</p><p>Correction: <span style="border-bottom:2px dashed #3b82f6;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span></p>`).join('')}<h4>D. Reference questions</h4>${exam.references.map((ref, i) => `<p>${i + 1}. ${ref}</p>`).join('')}<h4>E. Personal opinion</h4><p>${exam.opinion}</p><textarea></textarea>`;
+    content.appendChild(readBox);
+
+    const langBox = document.createElement('div');
+    langBox.className = 'exam-box';
+    langBox.innerHTML = `<h4>A. Fill in the gaps</h4><p style="color:#fbbf24;">Word bank: ${exam.language.gapFillWords.join(', ')}</p><p>${exam.language.gapFill}</p><h4>B. Correct tense</h4><p>${exam.language.tense}</p><h4>C. Reorder</h4>${exam.language.reorder.map((p, i) => `<p>${i + 1}. ${p}</p>`).join('')}`;
+    content.appendChild(langBox);
+
+    const writeBox = document.createElement('div');
+    writeBox.className = 'exam-box';
+    writeBox.innerHTML = `<h4>Writing (${exam.writingType})</h4><p style="color:#c4d4f0;">${exam.writingPrompt}</p><textarea style="min-height:150px;"></textarea>`;
+    content.appendChild(writeBox);
+
+    const actions = document.createElement('div');
+    actions.style.cssText = 'display:flex;gap:8px;margin:12px 0 24px;';
+    actions.innerHTML = '<button class="btn btn-gold" style="flex:1;" onclick="openPDF()">📄 PDF</button><button class="btn btn-green" style="flex:1;" onclick="shareExam()">📤 Share</button><button class="btn btn-orange" style="flex:1;" onclick="printPDF()">🖨️ Print</button><button class="btn btn-purple" style="flex:1;" onclick="saveExamPDF()">💾 Save</button>';
+    content.appendChild(actions);
+}
+
+function goHome() { renderHome('all'); }
+function showToast(msg) { alert(msg); }
+
+function shareExam() {
+    const exam = examData[currentKey];
+    if (navigator.share) navigator.share({ title: exam.title, text: exam.title + ' · Mr.Zaafouri Abdelmalek' }).catch(() => {});
+    else showToast('Copied!');
+}
+
+function shareAll() {
+    if (navigator.share) navigator.share({ title: 'English Exam Pack', text: '30 Lessons · Mr.Zaafouri Abdelmalek' }).catch(() => {});
+    else showToast('Copied!');
+}
+
+function openPDF() {
+    const exam = examData[currentKey];
+    const overlay = document.getElementById('pdf-overlay');
+    overlay.innerHTML = `<div style="text-align:center;background:#FEF3C7;border-radius:20px;padding:20px;border:3px solid #FBBF24;"><div style="font-size:60px;">${exam.icon}</div><h1 style="color:#8B5CF6;">${exam.title}</h1><p style="color:#3B82F6;">${exam.grammar} | ${exam.writingType}</p><p style="color:#10B981;">Prepared by Mr.Zaafouri Abdelmalek</p><hr><p>Student: ______________ Date: ______________</p></div><h2 style="color:#8B5CF6;">Reading Comprehension</h2><p>${exam.passage}</p><h3 style="color:#3B82F6;">A. Main idea</h3><p>a. ${exam.mainIdea[0]}</p><p>b. ${exam.mainIdea[1]}</p><p>c. ${exam.mainIdea[2]}</p><h3 style="color:#3B82F6;">B. Table</h3><table style="width:100%;border-collapse:collapse;">${exam.tableRows.map(r => `<tr><td style="border:2px solid #93C5FD;padding:8px;">${r}</td><td style="border:2px solid #93C5FD;padding:8px;">______________</td></tr>`).join('')}</table><h3 style="color:#3B82F6;">C. False statements</h3>${exam.falseStatements.map((fs, i) => `<p>${i + 1}. ${fs} → ______________</p>`).join('')}<h3 style="color:#3B82F6;">D. References</h3>${exam.references.map((ref, i) => `<p>${i + 1}. ${ref} → ______________</p>`).join('')}<h3 style="color:#3B82F6;">E. Opinion</h3><p>${exam.opinion}</p><p>______________</p><h2 style="color:#10B981;">Language</h2><p>Word bank: ${exam.language.gapFillWords.join(', ')}</p><p>${exam.language.gapFill}</p><p>${exam.language.tense}</p><h2 style="color:#F97316;">Writing</h2><p>${exam.writingPrompt}</p><div style="text-align:center;margin-top:40px;color:#8B5CF6;">Prepared by Mr.Zaafouri Abdelmalek</div>`;
+    overlay.classList.add('visible');
+    document.getElementById('pdf-close').classList.add('visible');
+    document.getElementById('print-btn').classList.add('visible');
+    document.getElementById('save-btn').classList.add('visible');
+}
+
+function closePDF() {
+    document.getElementById('pdf-overlay').classList.remove('visible');
+    document.getElementById('pdf-close').classList.remove('visible');
+    document.getElementById('print-btn').classList.remove('visible');
+    document.getElementById('save-btn').classList.remove('visible');
+}
+
+function printPDF() { window.print(); }
+function saveExamPDF() { window.print(); showToast('💾 Choose "Save as PDF"'); }
+
+function downloadAllPDF() {
+    const overlay = document.getElementById('pdf-overlay');
+    let html = '<h1>English Exam Pack</h1><p>30 Lessons · Mr.Zaafouri Abdelmalek</p><hr>';
+    modules.forEach(mod => { html += `<h3>${mod.icon} ${mod.title}: ${mod.subtitle}</h3><ul>`; mod.lessons.forEach((l, i) => { html += `<li>Lesson ${i + 1}: ${l}</li>`; }); html += '</ul>'; });
+    overlay.innerHTML = html;
+    overlay.classList.add('visible');
+    document.getElementById('pdf-close').classList.add('visible');
+}
+
+renderHome('all');
+</script>
+</body>
+</html>
